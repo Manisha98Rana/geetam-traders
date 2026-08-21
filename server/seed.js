@@ -308,7 +308,7 @@ async function seed() {
   const defaultSettings = {
     company_name: 'Geetam Traders',
     company_tagline: 'Trusted Government Supplier, Distributor, Dealer & Trading Company',
-    phone: '+91 98290 00000',
+    phone: '+91 75494 00500',
     alt_phone: '+91 141 2780000',
     email: 'info@geetamtraders.com',
     support_email: 'sales@geetamtraders.com',

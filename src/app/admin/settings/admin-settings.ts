@@ -105,7 +105,7 @@ export class AdminSettingsComponent implements OnInit {
 
   settingsForm = this.fb.group({
     company_name: ['Geetam Traders'],
-    phone: ['+91 98290 00000'],
+    phone: ['+91 75494 00500'],
     email: ['info@geetamtraders.com'],
     gem_vendor_id: ['GEM-OEM-GT-903819'],
     msme_reg_no: ['UDYAM-RJ-14-0029182'],
