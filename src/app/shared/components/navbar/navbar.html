@@ -17,23 +17,24 @@
 </div>
 
 <!-- Main Sticky Header -->
-<header class="bg-white sticky-top-nav border-bottom">
+<header class="bg-white sticky-top-nav border-bottom overflow-hidden">
   <nav class="navbar navbar-expand-xl py-2">
-    <div class="container-fluid px-xl-5">
+    <div class="container-fluid px-2 px-sm-3 px-xl-5 d-flex align-items-center justify-content-between">
       
       <!-- Brand Logo -->
-      <a class="navbar-brand d-flex align-items-center gap-2 me-xl-4" routerLink="/" (click)="closeMenu()">
-        <div class="bg-gt-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 42px; height: 42px;">
-          <i class="bi bi-building-fill-gear fs-4 text-warning"></i>
+      <a class="navbar-brand d-flex align-items-center gap-2 me-0 me-xl-4 max-w-full overflow-hidden" routerLink="/" (click)="closeMenu()">
+        <div class="bg-gt-primary text-white rounded-3 p-1.5 p-sm-2 d-flex align-items-center justify-content-center shadow-sm flex-shrink-0" style="width: 38px; height: 38px;">
+          <i class="bi bi-building-fill-gear fs-5 text-warning"></i>
         </div>
-        <div>
-          <span class="fs-4 fw-extrabold text-gt-primary tracking-tight d-block lh-1">GEETAM TRADERS</span>
-          <span class="text-uppercase fw-bold text-muted fs-8 tracking-wider">Govt Supplier • Distributor • Dealer</span>
+        <div class="overflow-hidden">
+          <span class="fs-5 fs-sm-4 fw-extrabold text-gt-primary tracking-tight d-block lh-1 text-truncate">GEETAM TRADERS</span>
+          <span class="text-uppercase fw-bold text-muted fs-8 tracking-wider d-none d-sm-block">Govt Supplier • Distributor • Dealer</span>
+          <span class="text-uppercase fw-bold text-muted fs-8 d-block d-sm-none text-truncate">Govt Supplier & Dealer</span>
         </div>
       </a>
 
       <!-- Mobile Toggle Button -->
-      <button class="navbar-toggler border-0 shadow-none p-2" type="button" (click)="toggleMenu()" aria-label="Toggle navigation">
+      <button class="navbar-toggler border-0 shadow-none p-1.5 ms-2 flex-shrink-0" type="button" (click)="toggleMenu()" aria-label="Toggle navigation">
         <i class="bi" [ngClass]="isMenuOpen() ? 'bi-x-lg fs-2 text-gt-primary' : 'bi-list fs-2 text-gt-primary'"></i>
       </button>
 

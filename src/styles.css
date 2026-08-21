@@ -16,11 +16,13 @@
   --gt-font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-body {
+html, body {
   font-family: var(--gt-font-main);
   background-color: var(--gt-light);
   color: #1e293b;
-  overflow-x: hidden;
+  overflow-x: hidden !important;
+  max-width: 100vw;
+  width: 100%;
   line-height: 1.6;
 }
 
@@ -196,5 +198,12 @@ body {
     margin-top: 0.75rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     border: 1px solid var(--gt-border);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .container, .container-fluid {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
   }
 }
