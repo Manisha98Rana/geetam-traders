@@ -1,0 +1,141 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-extrabold text-gt-primary mb-1">Dealer & Stockist Management</h3>
+    <span class="text-muted small">Manage regional distributors, stockists, and master dealers</span>
+  </div>
+  <button (click)="openAddModal()" class="btn btn-gt-accent fw-bold">
+    <i class="bi bi-plus-lg me-1"></i> Add Dealer
+  </button>
+</div>
+
+<div class="card-gt p-3 mb-4">
+  <div class="input-group input-group-sm">
+    <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+    <input type="text" [(ngModel)]="searchQuery" (input)="loadDealers()" class="form-control" placeholder="Search by company name, city, state, or phone...">
+  </div>
+</div>
+
+<div class="card-gt overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="bg-light">
+        <tr>
+          <th style="width: 60px;">Logo</th>
+          <th>Company Name</th>
+          <th>Type</th>
+          <th>Contact & Location</th>
+          <th>Phone & Email</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of dealers()">
+          <td>
+            <img [src]="d.logo || 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=100&q=80'" class="rounded-circle border" style="width: 44px; height: 44px; object-fit: cover;">
+          </td>
+          <td>
+            <strong class="text-gt-primary d-block">{{ d.company_name }}</strong>
+            <small class="text-muted">Rep: {{ d.name }}</small>
+          </td>
+          <td><span class="badge bg-gt-primary">{{ d.dealer_type }}</span></td>
+          <td>
+            <small class="d-block"><i class="bi bi-geo-alt me-1"></i> {{ d.city }}, {{ d.state }}</small>
+            <small class="text-muted">{{ d.pincode }}</small>
+          </td>
+          <td>
+            <small class="d-block"><i class="bi bi-telephone me-1"></i> {{ d.phone }}</small>
+            <small class="text-muted"><i class="bi bi-envelope me-1"></i> {{ d.email }}</small>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="d.status ? 'bg-success' : 'bg-secondary'">{{ d.status ? 'Active' : 'Disabled' }}</span>
+          </td>
+          <td class="text-end">
+            <button (click)="openEditModal(d)" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil-fill"></i> Edit</button>
+            <button (click)="deleteDealer(d)" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash-fill"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Form -->
+<div *ngIf="isModalOpen()" class="modal fade show d-block" style="background-color: rgba(9,30,54,0.7);">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-gt-primary text-white py-3">
+        <h5 class="modal-title fw-bold">{{ editingDealerId() ? 'Edit Dealer' : 'Add Dealer' }}</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form [formGroup]="dealerForm" (ngSubmit)="onSubmit()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Representative Name <span class="text-danger">*</span></label>
+              <input type="text" formControlName="name" class="form-control" placeholder="Contact Person">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Company Name <span class="text-danger">*</span></label>
+              <input type="text" formControlName="company_name" class="form-control" placeholder="Company Name">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Dealer Type <span class="text-danger">*</span></label>
+              <select formControlName="dealer_type" class="form-select">
+                <option value="Authorized Dealer">Authorized Dealer</option>
+                <option value="Master Distributor">Master Distributor</option>
+                <option value="Regional Distributor">Regional Distributor</option>
+                <option value="Stockist">Stockist</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Phone <span class="text-danger">*</span></label>
+              <input type="text" formControlName="phone" class="form-control" placeholder="+91 98290XXXXX">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+              <input type="email" formControlName="email" class="form-control" placeholder="email@domain.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Website</label>
+              <input type="text" formControlName="website" class="form-control" placeholder="https://">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Address <span class="text-danger">*</span></label>
+              <input type="text" formControlName="address" class="form-control" placeholder="Street / Industrial Area">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">City <span class="text-danger">*</span></label>
+              <input type="text" formControlName="city" class="form-control" placeholder="City">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">State <span class="text-danger">*</span></label>
+              <input type="text" formControlName="state" class="form-control" placeholder="State">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Pincode <span class="text-danger">*</span></label>
+              <input type="text" formControlName="pincode" class="form-control" placeholder="Pincode">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Logo Upload</label>
+              <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control">
+            </div>
+            <div class="col-md-6" *ngIf="imagePreview">
+              <img [src]="imagePreview" class="img-thumbnail rounded" style="max-height: 70px;">
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input type="checkbox" formControlName="status" class="form-check-input" id="dealStat">
+                <label class="form-check-label fw-semibold" for="dealStat">Active Dealer</label>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 pt-3 border-top mt-3">
+            <button type="button" (click)="closeModal()" class="btn btn-outline-secondary">Cancel</button>
+            <button type="submit" class="btn btn-gt-accent fw-bold" [disabled]="isSubmitting()">Save Dealer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

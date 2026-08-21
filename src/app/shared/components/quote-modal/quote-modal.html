@@ -1,0 +1,79 @@
+<div *ngIf="isOpen()" class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(9, 30, 54, 0.75);">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow: hidden;">
+      
+      <!-- Modal Header -->
+      <div class="modal-header bg-gt-primary text-white py-3 px-4">
+        <div>
+          <h5 class="modal-title fw-bold mb-0">
+            <i class="bi bi-file-earmark-text-fill text-warning me-2"></i> Request Commercial Quote
+          </h5>
+          <small class="text-white-50">Direct Government & Institutional Supply Procurement</small>
+        </div>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()" aria-label="Close"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body p-4 bg-light">
+        <form [formGroup]="quoteForm" (ngSubmit)="onSubmit()">
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+              <input type="text" formControlName="name" class="form-control" placeholder="e.g. Rajesh Kumar" 
+                     [class.is-invalid]="quoteForm.get('name')?.touched && quoteForm.get('name')?.invalid">
+              <div class="invalid-feedback">Name is required (min 2 chars).</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Company / Department Name</label>
+              <input type="text" formControlName="company" class="form-control" placeholder="e.g. CPWD / PWD / ABC Pvt Ltd">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Mobile / Phone Number <span class="text-danger">*</span></label>
+              <input type="tel" formControlName="phone" class="form-control" placeholder="+91 98290XXXXX"
+                     [class.is-invalid]="quoteForm.get('phone')?.touched && quoteForm.get('phone')?.invalid">
+              <div class="invalid-feedback">Valid mobile number is required.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Official Email Address <span class="text-danger">*</span></label>
+              <input type="email" formControlName="email" class="form-control" placeholder="name@company.com"
+                     [class.is-invalid]="quoteForm.get('email')?.touched && quoteForm.get('email')?.invalid">
+              <div class="invalid-feedback">Valid email address is required.</div>
+            </div>
+
+            <div class="col-md-8">
+              <label class="form-label fw-semibold">Target Product / Tender Description</label>
+              <input type="text" formControlName="product_name" class="form-control bg-white" placeholder="Product name or requirement">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Estimated Quantity <span class="text-danger">*</span></label>
+              <input type="text" formControlName="quantity" class="form-control" placeholder="e.g. 50 Units / Bulk">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold">Specification Requirements / Message <span class="text-danger">*</span></label>
+              <textarea formControlName="message" class="form-control" rows="3" 
+                        placeholder="Specify technical details, delivery location, GSTIN or tender reference number..."
+                        [class.is-invalid]="quoteForm.get('message')?.touched && quoteForm.get('message')?.invalid"></textarea>
+              <div class="invalid-feedback">Please provide detailed requirements (min 10 chars).</div>
+            </div>
+          </div>
+
+          <!-- Footer Buttons inside form -->
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary px-4 fw-semibold" (click)="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-gt-accent px-4 fw-bold" [disabled]="isSubmitting()">
+              <span *ngIf="isSubmitting()" class="spinner-border spinner-border-sm me-2" role="status"></span>
+              <i *ngIf="!isSubmitting()" class="bi bi-send-fill me-1"></i> Submit Quote Request
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

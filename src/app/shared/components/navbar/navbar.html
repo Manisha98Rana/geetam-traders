@@ -1,0 +1,86 @@
+<!-- Top Announcement & Contact Bar -->
+<div class="top-bar text-white py-1.5 d-none d-lg-block">
+  <div class="container-fluid px-xl-5 d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3 text-nowrap">
+      <span><i class="bi bi-shield-check text-warning me-1"></i> Authorized Government Supplier</span>
+      <span class="text-white-50">|</span>
+      <span><i class="bi bi-patch-check-fill text-info me-1"></i> GeM Verified OEM/Reseller</span>
+      <span class="text-white-50">|</span>
+      <span><i class="bi bi-award-fill text-success me-1"></i> ISO 9001:2015 Registered</span>
+    </div>
+    <div class="d-flex align-items-center gap-3 text-nowrap">
+      <a href="tel:+919829000000" class="text-white text-decoration-none"><i class="bi bi-telephone-fill text-warning me-1"></i> +91 98290 00000</a>
+      <a href="mailto:info@geetamtraders.com" class="text-white text-decoration-none"><i class="bi bi-envelope-fill text-info me-1"></i> info@geetamtraders.com</a>
+      <a routerLink="/admin/login" class="btn btn-sm btn-outline-light py-0 px-2 fs-8 fw-bold ms-1">Admin Portal</a>
+    </div>
+  </div>
+</div>
+
+<!-- Main Sticky Header -->
+<header class="bg-white sticky-top-nav border-bottom">
+  <nav class="navbar navbar-expand-xl py-2">
+    <div class="container-fluid px-xl-5">
+      
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2 me-xl-4" routerLink="/" (click)="closeMenu()">
+        <div class="bg-gt-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 42px; height: 42px;">
+          <i class="bi bi-building-fill-gear fs-4 text-warning"></i>
+        </div>
+        <div>
+          <span class="fs-4 fw-extrabold text-gt-primary tracking-tight d-block lh-1">GEETAM TRADERS</span>
+          <span class="text-uppercase fw-bold text-muted fs-8 tracking-wider">Govt Supplier • Distributor • Dealer</span>
+        </div>
+      </a>
+
+      <!-- Mobile Toggle Button -->
+      <button class="navbar-toggler border-0 shadow-none p-2" type="button" (click)="toggleMenu()" aria-label="Toggle navigation">
+        <i class="bi" [ngClass]="isMenuOpen() ? 'bi-x-lg fs-2 text-gt-primary' : 'bi-list fs-2 text-gt-primary'"></i>
+      </button>
+
+      <!-- Nav Links & CTA Buttons -->
+      <div class="collapse navbar-collapse" [ngClass]="{'show': isMenuOpen()}">
+        <ul class="navbar-nav mx-auto mb-2 mb-xl-0 text-uppercase gap-xl-1">
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" routerLink="/products" routerLinkActive="active" (click)="closeMenu()">Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" routerLink="/dealers" routerLinkActive="active" (click)="closeMenu()">Dealers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" routerLink="/government-supply" routerLinkActive="active" (click)="closeMenu()">Govt Supply</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" routerLink="/certifications" routerLinkActive="active" (click)="closeMenu()">Certifications</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" routerLink="/gallery" routerLinkActive="active" (click)="closeMenu()">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+          </li>
+        </ul>
+
+        <!-- Action Buttons -->
+        <div class="d-flex flex-column flex-xl-row gap-2 mt-3 mt-xl-0 ms-xl-2">
+          <a routerLink="/become-a-dealer" class="btn btn-sm btn-gt-outline text-nowrap py-2 px-3 fs-7" (click)="closeMenu()">
+            <i class="bi bi-briefcase-fill me-1"></i> Become a Dealer
+          </a>
+          <button type="button" class="btn btn-sm btn-gt-accent text-nowrap py-2 px-3 fs-7" (click)="openQuoteModal(); closeMenu()">
+            <i class="bi bi-file-earmark-text-fill me-1"></i> Request Quote
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+<!-- Shared Quote Modal -->
+<app-quote-modal #quoteModal></app-quote-modal>

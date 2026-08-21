@@ -1,0 +1,82 @@
+<div class="bg-gt-dark text-white py-5">
+  <div class="container-xl py-2 text-center">
+    <span class="badge badge-gem mb-2 px-3 py-1 fs-7">Govt Procurement Partner</span>
+    <h1 class="display-5 fw-extrabold text-white">Government & Institutional Supply</h1>
+    <p class="text-white-50">Streamlined procurement for Central & State Government, PSUs, Defense & Institutions.</p>
+  </div>
+</div>
+
+<section class="py-5 bg-white">
+  <div class="container-xl">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <span class="section-badge"><i class="bi bi-shield-check"></i> Tender & GeM Specialist</span>
+        <h2 class="fw-extrabold text-gt-primary mb-3">Empaneled & Verified Government Supplier</h2>
+        <p class="text-muted" style="line-height: 1.8;">
+          Geetam Traders specializes in fulfilling government tenders, institutional RFQs, and direct purchases via the <strong>Government e-Marketplace (GeM)</strong> portal. We provide complete documentation, factory test reports, BIS compliance certificates, and sealed sample verification.
+        </p>
+        <p class="text-muted" style="line-height: 1.8;">
+          Our procurement workflow is optimized for public sector accounting, offering strict adherence to GFR (General Financial Rules), CVC guidelines, and EMD/PBG requirements.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge bg-gt-primary p-2">CPWD Approved</span>
+          <span class="badge bg-gt-primary p-2">Indian Railways Supplier</span>
+          <span class="badge bg-gt-primary p-2">Defense Procurement Ready</span>
+          <span class="badge bg-gt-primary p-2">State Electricity Boards</span>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=800&q=80" 
+             alt="Government Supply Infrastructure" class="img-fluid rounded-4 shadow-sm border">
+      </div>
+    </div>
+
+    <!-- Government Supply Steps -->
+    <div class="mb-5">
+      <h3 class="fw-extrabold text-gt-primary text-center mb-4">Our Government Tender Execution Process</h3>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card-gt p-4 text-center h-100">
+            <span class="fs-1 fw-extrabold text-warning d-block mb-2">01</span>
+            <h5 class="fw-bold text-gt-primary">Tender Analysis</h5>
+            <p class="small text-muted mb-0">Thorough evaluation of BOQ, technical specifications, and compliance terms.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card-gt p-4 text-center h-100">
+            <span class="fs-1 fw-extrabold text-primary d-block mb-2">02</span>
+            <h5 class="fw-bold text-gt-primary">Sample & Test Reports</h5>
+            <p class="small text-muted mb-0">Submission of NABL lab test reports and pre-bid sample inspections.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card-gt p-4 text-center h-100">
+            <span class="fs-1 fw-extrabold text-success d-block mb-2">03</span>
+            <h5 class="fw-bold text-gt-primary">Batch Production</h5>
+            <p class="small text-muted mb-0">Quality controlled batch manufacturing and pre-dispatch inspection (PDI).</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card-gt p-4 text-center h-100">
+            <span class="fs-1 fw-extrabold text-info d-block mb-2">04</span>
+            <h5 class="fw-bold text-gt-primary">Site Commissioning</h5>
+            <p class="small text-muted mb-0">On-site delivery, installation assistance, and CRAC generation on GeM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center pt-3">
+      <button type="button" class="btn btn-gt-accent btn-lg px-5 py-3 fw-bold" (click)="quoteModal.openModal('Government Tender Procurement Inquiry')">
+        <i class="bi bi-file-earmark-pdf-fill me-2"></i> Send Govt Tender Inquiry
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Shared Quote Modal -->
+<app-quote-modal #quoteModal></app-quote-modal>

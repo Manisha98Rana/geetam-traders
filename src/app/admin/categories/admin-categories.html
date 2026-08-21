@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-extrabold text-gt-primary mb-1">Product Categories</h3>
+    <span class="text-muted small">Manage business divisions & supply categories</span>
+  </div>
+  <button (click)="openAddModal()" class="btn btn-gt-accent fw-bold">
+    <i class="bi bi-plus-lg me-1"></i> Add Category
+  </button>
+</div>
+
+<div class="card-gt overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="bg-light">
+        <tr>
+          <th style="width: 70px;">Image</th>
+          <th>Category Name</th>
+          <th>Slug</th>
+          <th>Description</th>
+          <th>Products</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of categories()">
+          <td>
+            <img [src]="c.image || 'https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=100&q=80'" class="rounded border" style="width: 48px; height: 48px; object-fit: cover;">
+          </td>
+          <td><strong class="text-gt-primary">{{ c.name }}</strong></td>
+          <td><code>{{ c.slug }}</code></td>
+          <td><small class="text-muted line-clamp-1">{{ c.description }}</small></td>
+          <td><span class="badge bg-info text-white">{{ c.product_count || 0 }} Items</span></td>
+          <td>
+            <span class="badge" [ngClass]="c.status ? 'bg-success' : 'bg-secondary'">{{ c.status ? 'Active' : 'Disabled' }}</span>
+          </td>
+          <td class="text-end">
+            <button (click)="openEditModal(c)" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil-fill"></i> Edit</button>
+            <button (click)="deleteCategory(c)" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash-fill"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Category Modal -->
+<div *ngIf="isModalOpen()" class="modal fade show d-block" style="background-color: rgba(9,30,54,0.7);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-gt-primary text-white py-3">
+        <h5 class="modal-title fw-bold">{{ editingCategoryId() ? 'Edit Category' : 'Add Category' }}</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Category Name <span class="text-danger">*</span></label>
+            <input type="text" formControlName="name" class="form-control" placeholder="Category Name" [class.is-invalid]="categoryForm.get('name')?.touched && categoryForm.get('name')?.invalid">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Description</label>
+            <textarea formControlName="description" class="form-control" rows="3" placeholder="Category summary"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Image Upload</label>
+            <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control">
+          </div>
+          <div class="mb-3" *ngIf="imagePreview">
+            <img [src]="imagePreview" class="img-thumbnail rounded" style="max-height: 80px;">
+          </div>
+          <div class="form-check mb-3">
+            <input type="checkbox" formControlName="status" class="form-check-input" id="catStat">
+            <label class="form-check-label fw-semibold" for="catStat">Active Category</label>
+          </div>
+          <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+            <button type="button" (click)="closeModal()" class="btn btn-outline-secondary">Cancel</button>
+            <button type="submit" class="btn btn-gt-accent fw-bold" [disabled]="isSubmitting()">
+              <span *ngIf="isSubmitting()" class="spinner-border spinner-border-sm me-1"></span> Save Category
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

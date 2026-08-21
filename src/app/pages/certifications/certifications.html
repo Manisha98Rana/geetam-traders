@@ -1,0 +1,47 @@
+<div class="bg-gt-dark text-white py-5">
+  <div class="container-xl py-2 text-center">
+    <h1 class="display-5 fw-extrabold text-white">Authorities & Certifications</h1>
+    <p class="text-white-50">Verified government registrations and international quality compliance.</p>
+  </div>
+</div>
+
+<section class="py-5 bg-gt-light">
+  <div class="container-xl">
+    
+    <!-- Quick Nav Buttons to MSME, ISO, GeM -->
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+      <a routerLink="/msme" class="btn btn-outline-primary fw-bold px-4 py-2"><i class="bi bi-patch-check-fill me-1"></i> MSME Certificate Details</a>
+      <a routerLink="/iso" class="btn btn-outline-indigo fw-bold px-4 py-2"><i class="bi bi-award-fill me-1"></i> ISO 9001:2015 Policy</a>
+      <a routerLink="/gem" class="btn btn-outline-success fw-bold px-4 py-2"><i class="bi bi-shield-fill-check me-1"></i> GeM Vendor Details</a>
+    </div>
+
+    <!-- Dynamic Certifications Cards -->
+    <div class="row g-4" *ngIf="!isLoading(); else loadingTpl">
+      <div *ngFor="let c of certifications()" class="col-lg-6">
+        <div class="card-gt p-4 h-100">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-4 text-center">
+              <img [src]="c.certificate_image || 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80'" 
+                   [alt]="c.name" class="img-fluid rounded border shadow-sm" style="max-height: 180px; object-fit: cover;">
+            </div>
+            <div class="col-md-8">
+              <span class="badge bg-warning text-dark fw-bold mb-2">Registration No: {{ c.certificate_number }}</span>
+              <h4 class="fw-bold text-gt-primary mb-2">{{ c.name }}</h4>
+              <p class="text-muted small mb-3">{{ c.description }}</p>
+              <div class="small text-muted" *ngIf="c.issued_date">
+                <i class="bi bi-calendar-check me-1"></i> Issue Date: <strong>{{ c.issued_date }}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #loadingTpl>
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </ng-template>
+
+  </div>
+</section>

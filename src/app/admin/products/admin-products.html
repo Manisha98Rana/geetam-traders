@@ -1,0 +1,167 @@
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+  <div>
+    <h3 class="fw-extrabold text-gt-primary mb-1">Product Management</h3>
+    <span class="text-muted small">Manage dynamic government & commercial product listings</span>
+  </div>
+  <button (click)="openAddModal()" class="btn btn-gt-accent fw-bold mt-3 mt-md-0">
+    <i class="bi bi-plus-lg me-1"></i> Add New Product
+  </button>
+</div>
+
+<!-- Filters Bar -->
+<div class="card-gt p-3 mb-4">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="input-group input-group-sm">
+        <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+        <input type="text" [(ngModel)]="searchQuery" (input)="loadProducts()" class="form-control" placeholder="Search by product name or description...">
+      </div>
+    </div>
+    <div class="col-md-4">
+      <select [(ngModel)]="selectedCategory" (change)="loadProducts()" class="form-select form-select-sm">
+        <option value="">All Categories</option>
+        <option *ngFor="let c of categories()" [value]="c.id">{{ c.name }}</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button (click)="searchQuery=''; selectedCategory=''; loadProducts()" class="btn btn-outline-secondary btn-sm w-100">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- Products Table -->
+<div class="card-gt overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="bg-light">
+        <tr>
+          <th style="width: 70px;">Image</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Featured</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products()">
+          <td>
+            <img [src]="p.main_image || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=100&q=80'" 
+                 class="rounded border" style="width: 50px; height: 50px; object-fit: cover;">
+          </td>
+          <td>
+            <strong class="d-block text-gt-primary">{{ p.name }}</strong>
+            <small class="text-muted line-clamp-1">{{ p.short_description }}</small>
+          </td>
+          <td>
+            <span class="badge bg-gt-primary text-white">{{ p.category_name }}</span>
+          </td>
+          <td>
+            <button (click)="toggleFeatured(p)" class="btn btn-sm" [class.btn-warning]="p.featured" [class.btn-outline-secondary]="!p.featured">
+              <i class="bi" [ngClass]="p.featured ? 'bi-star-fill' : 'bi-star'"></i>
+            </button>
+          </td>
+          <td>
+            <button (click)="toggleStatus(p)" class="btn btn-sm" [class.btn-success]="p.status" [class.btn-secondary]="!p.status">
+              {{ p.status ? 'Active' : 'Disabled' }}
+            </button>
+          </td>
+          <td class="text-end">
+            <button (click)="openEditModal(p)" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil-fill"></i> Edit</button>
+            <button (click)="deleteProduct(p)" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash-fill"></i></button>
+          </td>
+        </tr>
+        <tr *ngIf="products().length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">No products found matching filters.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Form -->
+<div *ngIf="isModalOpen()" class="modal fade show d-block" style="background-color: rgba(9,30,54,0.7);">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg">
+      
+      <div class="modal-header bg-gt-primary text-white py-3">
+        <h5 class="modal-title fw-bold">
+          <i class="bi bi-box-seam me-2"></i> {{ editingProductId() ? 'Edit Product' : 'Add New Product' }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+          <div class="row g-3">
+            
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+              <select formControlName="category_id" class="form-select" [class.is-invalid]="productForm.get('category_id')?.touched && productForm.get('category_id')?.invalid">
+                <option value="">Select Category</option>
+                <option *ngFor="let c of categories()" [value]="c.id">{{ c.name }}</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Product Name <span class="text-danger">*</span></label>
+              <input type="text" formControlName="name" class="form-control" placeholder="Product Name" [class.is-invalid]="productForm.get('name')?.touched && productForm.get('name')?.invalid">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold">Short Description <span class="text-danger">*</span></label>
+              <input type="text" formControlName="short_description" class="form-control" placeholder="Brief summary for card display" [class.is-invalid]="productForm.get('short_description')?.touched && productForm.get('short_description')?.invalid">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold">Full Description</label>
+              <textarea formControlName="full_description" class="form-control" rows="3" placeholder="Detailed product narrative"></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Technical Specifications</label>
+              <textarea formControlName="specifications" class="form-control" rows="3" placeholder="Dimensions, Voltage, Material..."></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Key Features</label>
+              <textarea formControlName="features" class="form-control" rows="3" placeholder="Certifications, IP ratings, warranties..."></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Main Image Upload</label>
+              <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control">
+            </div>
+
+            <div class="col-md-6 text-center" *ngIf="imagePreview">
+              <img [src]="imagePreview" class="img-thumbnail rounded" style="max-height: 90px;">
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-check mt-3">
+                <input type="checkbox" formControlName="featured" class="form-check-input" id="featCheck">
+                <label class="form-check-label fw-semibold" for="featCheck">Feature on Homepage</label>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-check mt-3">
+                <input type="checkbox" formControlName="status" class="form-check-input" id="statCheck">
+                <label class="form-check-label fw-semibold" for="statCheck">Product Active / Published</label>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <button type="button" (click)="closeModal()" class="btn btn-outline-secondary">Cancel</button>
+            <button type="submit" class="btn btn-gt-accent fw-bold" [disabled]="isSubmitting()">
+              <span *ngIf="isSubmitting()" class="spinner-border spinner-border-sm me-1"></span> Save Product
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

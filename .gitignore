@@ -11,6 +11,13 @@
 npm-debug.log
 yarn-error.log
 
+# Database & Uploads
+*.sqlite
+*.db
+.env
+server/uploads/*
+!server/uploads/.gitkeep
+
 # IDEs and editors
 .idea/
 .project

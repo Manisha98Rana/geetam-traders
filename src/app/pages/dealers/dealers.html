@@ -1,0 +1,96 @@
+<div class="bg-gt-dark text-white py-5">
+  <div class="container-xl py-2 text-center">
+    <h1 class="display-5 fw-extrabold text-white">Authorized Dealers & Distributors</h1>
+    <p class="text-white-50">Connect with local stockists, master distributors, and regional partners across India.</p>
+  </div>
+</div>
+
+<section class="py-5 bg-gt-light">
+  <div class="container-xl">
+    
+    <!-- Filter Bar -->
+    <div class="card-gt p-4 mb-4">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Search Keywords</label>
+          <input type="text" [(ngModel)]="searchQuery" (input)="onFilterChange()" class="form-control form-control-sm" placeholder="Company or City...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Select State</label>
+          <select [(ngModel)]="selectedState" (change)="onFilterChange()" class="form-select form-select-sm">
+            <option value="">All States</option>
+            <option *ngFor="let s of states()" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Select City</label>
+          <select [(ngModel)]="selectedCity" (change)="onFilterChange()" class="form-select form-select-sm">
+            <option value="">All Cities</option>
+            <option *ngFor="let c of cities()" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Dealer Type</label>
+          <select [(ngModel)]="selectedType" (change)="onFilterChange()" class="form-select form-select-sm">
+            <option value="">All Types</option>
+            <option *ngFor="let t of types()" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+        <span class="small text-muted">Found <strong>{{ dealers().length }}</strong> registered dealer locations</span>
+        <button (click)="resetFilters()" class="btn btn-sm btn-outline-secondary">Reset Filters</button>
+      </div>
+    </div>
+
+    <!-- Dealers Grid -->
+    <div class="row g-4" *ngIf="!isLoading(); else loadingTpl">
+      <div *ngFor="let d of dealers()" class="col-lg-4 col-md-6">
+        <div class="card-gt p-4 h-100 d-flex flex-column">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img [src]="d.logo || 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=120&q=80'" 
+                 [alt]="d.company_name" class="rounded-circle border" style="width: 55px; height: 55px; object-fit: cover;">
+            <div>
+              <h5 class="fw-bold text-gt-primary mb-0">{{ d.company_name }}</h5>
+              <span class="badge bg-gt-primary text-white fs-8">{{ d.dealer_type }}</span>
+            </div>
+          </div>
+
+          <p class="small text-muted flex-grow-1 mb-3">
+            <i class="bi bi-geo-alt-fill text-warning me-1"></i> {{ d.address }}, {{ d.city }}, {{ d.state }} - {{ d.pincode }}
+          </p>
+
+          <div class="bg-light p-3 rounded-3 mb-3 border small">
+            <div class="mb-1"><i class="bi bi-person-fill text-primary me-1"></i> <strong>Contact Person:</strong> {{ d.name }}</div>
+            <div class="mb-1"><i class="bi bi-telephone-fill text-success me-1"></i> <a [href]="'tel:' + d.phone" class="text-decoration-none text-dark">{{ d.phone }}</a></div>
+            <div class="mb-1"><i class="bi bi-envelope-fill text-info me-1"></i> <a [href]="'mailto:' + d.email" class="text-decoration-none text-dark">{{ d.email }}</a></div>
+            <div *ngIf="d.website"><i class="bi bi-globe text-secondary me-1"></i> <a [href]="d.website" target="_blank" class="text-decoration-none text-primary">{{ d.website }}</a></div>
+          </div>
+
+          <div class="mt-auto">
+            <a [href]="'tel:' + d.phone" class="btn btn-gt-accent w-100 fw-bold">
+              <i class="bi bi-telephone-outbound-fill me-1"></i> Call Dealer Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Become a Dealer Callout -->
+    <div class="card-gt p-4 p-md-5 mt-5 bg-gt-primary text-white text-center rounded-4">
+      <h3 class="fw-extrabold text-white mb-2">Want to Join Our Dealer Network?</h3>
+      <p class="text-white-50 max-w-xl mx-auto mb-4">Expand your business by becoming an authorized dealer or regional distributor for Geetam Traders products in your city.</p>
+      <div>
+        <a routerLink="/become-a-dealer" class="btn btn-gt-accent btn-lg px-4 py-3 fw-bold">
+          <i class="bi bi-briefcase-fill me-2"></i> Submit Dealer Application
+        </a>
+      </div>
+    </div>
+
+    <ng-template #loadingTpl>
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </ng-template>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<div class="bg-gt-dark text-white py-5 text-center">
+  <div class="container-xl py-2">
+    <h1 class="display-5 fw-extrabold text-white">Project & Logistics Gallery</h1>
+    <p class="text-white-50">Visual showcase of executed government orders, warehouse dispatches, and installations.</p>
+  </div>
+</div>
+
+<section class="py-5 bg-gt-light">
+  <div class="container-xl">
+    
+    <!-- Category Tabs -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" *ngIf="categories().length > 0">
+      <button *ngFor="let cat of categories()" 
+              (click)="loadGallery(cat)" 
+              class="btn btn-sm fw-bold px-3 py-2" 
+              [ngClass]="selectedCategory() === cat ? 'btn-gt-primary' : 'btn-outline-secondary bg-white'">
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="row g-4" *ngIf="!isLoading(); else loadingTpl">
+      <div *ngFor="let item of items()" class="col-lg-4 col-md-6">
+        <div class="card-gt h-100 overflow-hidden">
+          <img [src]="item.image_path" [alt]="item.title" class="w-100" style="height: 240px; object-fit: cover;">
+          <div class="p-4">
+            <span class="badge bg-gt-primary mb-2">{{ item.category }}</span>
+            <h5 class="fw-bold text-gt-primary mb-2">{{ item.title }}</h5>
+            <p class="small text-muted mb-0">{{ item.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #loadingTpl>
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </ng-template>
+
+  </div>
+</section>

@@ -1,0 +1,106 @@
+<div class="bg-gt-dark text-white py-5 text-center">
+  <div class="container-xl py-2">
+    <h1 class="display-5 fw-extrabold text-white">Industries & Sector Applications</h1>
+    <p class="text-white-50">Customized supply configurations tailored for key government and industrial sectors.</p>
+  </div>
+</div>
+
+<section class="py-5 bg-white">
+  <div class="container-xl">
+    <div class="row g-4">
+      
+      <!-- Sector 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-gt p-4 h-100 border-top border-4 border-primary">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="bi bi-lightning-charge-fill fs-1 text-warning"></i>
+            <div>
+              <h4 class="fw-bold text-gt-primary mb-0">Power & Utilities</h4>
+              <small class="text-muted">State Electricity Boards & DISCOMs</small>
+            </div>
+          </div>
+          <p class="text-muted small">Distribution panel boards, flameproof switchgears, solar field inverters, and high-bay lighting luminaires.</p>
+        </div>
+      </div>
+
+      <!-- Sector 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-gt p-4 h-100 border-top border-4 border-success">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="bi bi-train-front-fill fs-1 text-success"></i>
+            <div>
+              <h4 class="fw-bold text-gt-primary mb-0">Indian Railways</h4>
+              <small class="text-muted">Divisional Headquarters & Sheds</small>
+            </div>
+          </div>
+          <p class="text-muted small">Heavy duty pipe fittings, SS flanged valves, electrical safety gear, and workstation seating suites.</p>
+        </div>
+      </div>
+
+      <!-- Sector 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-gt p-4 h-100 border-top border-4 border-danger">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="bi bi-building-fill fs-1 text-danger"></i>
+            <div>
+              <h4 class="fw-bold text-gt-primary mb-0">Public Works & CPWD</h4>
+              <small class="text-muted">Government Complex & Secretariats</small>
+            </div>
+          </div>
+          <p class="text-muted small">Modular officer desks, storage compactor systems, biometric access systems, and safety helmets.</p>
+        </div>
+      </div>
+
+      <!-- Sector 4 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-gt p-4 h-100 border-top border-4 border-info">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="bi bi-mortarboard-fill fs-1 text-info"></i>
+            <div>
+              <h4 class="fw-bold text-gt-primary mb-0">Universities & Labs</h4>
+              <small class="text-muted">Research Institutes & Colleges</small>
+            </div>
+          </div>
+          <p class="text-muted small">Double-beam spectrophotometers, quartz cuvettes, analytical balances, and scientific testing setups.</p>
+        </div>
+      </div>
+
+      <!-- Sector 5 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-gt p-4 h-100 border-top border-4 border-warning">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="bi bi-water fs-1 text-primary"></i>
+            <div>
+              <h4 class="fw-bold text-gt-primary mb-0">Water Supply & Municipal</h4>
+              <small class="text-muted">Water Treatment & Drainage</small>
+            </div>
+          </div>
+          <p class="text-muted small">HDPE heavy piping, industrial SS316 ball valves, flow control actuators, and pressure gauges.</p>
+        </div>
+      </div>
+
+      <!-- Sector 6 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-gt p-4 h-100 border-top border-4 border-secondary">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="bi bi-sun-fill fs-1 text-warning"></i>
+            <div>
+              <h4 class="fw-bold text-gt-primary mb-0">Renewable Energy</h4>
+              <small class="text-muted">Commercial Solar PV Projects</small>
+            </div>
+          </div>
+          <p class="text-muted small">50kW solar inverters, MNRE approved solar street lights, mounting hardware, and monitoring modules.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+      <button type="button" class="btn btn-gt-accent btn-lg px-5 py-3 fw-bold" (click)="quoteModal.openModal('Industry Sector Procurement')">
+        <i class="bi bi-file-text-fill me-2"></i> Request Sector Specific Quote
+      </button>
+    </div>
+  </div>
+</section>
+
+<app-quote-modal #quoteModal></app-quote-modal>

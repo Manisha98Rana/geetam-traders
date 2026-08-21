@@ -1,0 +1,100 @@
+<!-- Header Banner -->
+<div class="bg-gt-dark text-white py-5">
+  <div class="container-xl py-3 text-center">
+    <span class="badge bg-warning text-dark fw-bold uppercase mb-2 px-3 py-1">Corporate Profile</span>
+    <h1 class="display-5 fw-extrabold text-white">About Geetam Traders</h1>
+    <p class="lead text-white-50 max-w-xl mx-auto">
+      Leading Government Supplier, Master Distributor, Dealer, and Commercial Trading Company.
+    </p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<section class="py-5 bg-white">
+  <div class="container-xl">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <span class="section-badge"><i class="bi bi-building"></i> Company Overview</span>
+        <h2 class="fw-extrabold text-gt-primary mb-3">15+ Years of Excellence in Institutional Procurement</h2>
+        <p class="text-muted" style="line-height: 1.8;">
+          Established in 2011, <strong>Geetam Traders</strong> has grown to become one of the most reliable and trusted trading enterprises and government suppliers in India. We cater directly to state utilities, public works departments, railways, educational institutions, healthcare complexes, and commercial dealer networks.
+        </p>
+        <p class="text-muted" style="line-height: 1.8;">
+          With a comprehensive portfolio spanning industrial electrical switchgear, modular government office furniture, scientific lab apparatus, solar energy installations, and heavy-duty hardware, we bridge the gap between quality manufacturing and institutional delivery.
+        </p>
+      </div>
+
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" 
+             alt="Geetam Traders Corporate Office & Warehouse" 
+             class="img-fluid rounded-4 shadow-sm border">
+      </div>
+    </div>
+
+    <!-- Pillars Grid -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-3">
+        <div class="card-gt p-4 text-center h-100">
+          <i class="bi bi-award-fill text-warning fs-1 mb-2"></i>
+          <h5 class="fw-bold text-gt-primary">ISO 9001:2015</h5>
+          <p class="small text-muted mb-0">Certified quality management system covering product sourcing and logistics.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card-gt p-4 text-center h-100">
+          <i class="bi bi-shield-check text-success fs-1 mb-2"></i>
+          <h5 class="fw-bold text-gt-primary">GeM Vendor</h5>
+          <p class="small text-muted mb-0">Registered OEM and direct supplier on Government e-Marketplace portal.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card-gt p-4 text-center h-100">
+          <i class="bi bi-patch-check-fill text-info fs-1 mb-2"></i>
+          <h5 class="fw-bold text-gt-primary">MSME Accredited</h5>
+          <p class="small text-muted mb-0">Government recognized micro-small enterprise offering tender advantages.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card-gt p-4 text-center h-100">
+          <i class="bi bi-diagram-3-fill text-primary fs-1 mb-2"></i>
+          <h5 class="fw-bold text-gt-primary">Wide Distribution</h5>
+          <p class="small text-muted mb-0">Extensive dealer and sub-distributor network across multiple Indian states.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="row g-4 py-4 bg-gt-light rounded-4 p-4 border">
+      <div class="col-md-6 border-end-md">
+        <div class="p-3">
+          <h4 class="fw-bold text-gt-primary mb-3"><i class="bi bi-bullseye text-danger me-2"></i> Our Mission</h4>
+          <p class="text-muted mb-0">
+            To provide government bodies, institutions, and businesses with authentic, high-performance industrial and commercial supplies through ethical trading, competitive pricing, and impeccable delivery timelines.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3">
+          <h4 class="fw-bold text-gt-primary mb-3"><i class="bi bi-eye-fill text-primary me-2"></i> Our Vision</h4>
+          <p class="text-muted mb-0">
+            To be recognized as India's premier multi-sector government supplier and master distributor, setting benchmarks in quality assurance, tender compliance, and dealer partnerships.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-5">
+      <button type="button" class="btn btn-gt-accent btn-lg px-5 py-3 fw-bold" (click)="quoteModal.openModal()">
+        <i class="bi bi-file-earmark-text me-2"></i> Request Commercial Quote
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Shared Quote Modal -->
+<app-quote-modal #quoteModal></app-quote-modal>

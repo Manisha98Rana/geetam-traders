@@ -1,0 +1,30 @@
+<div class="bg-gt-dark text-white py-5">
+  <div class="container-xl py-2 text-center">
+    <h1 class="display-5 fw-extrabold text-white">Product Categories</h1>
+    <p class="text-white-50">Explore specialized supply categories for government, PSUs, and institutions.</p>
+  </div>
+</div>
+
+<section class="py-5 bg-gt-light">
+  <div class="container-xl">
+    <div class="row g-4" *ngIf="!isLoading(); else loadingTpl">
+      <div *ngFor="let c of categories()" class="col-lg-4 col-md-6">
+        <div class="card-gt h-100 p-4 d-flex flex-column text-center">
+          <img [src]="c.image || 'https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=600&q=80'" 
+               [alt]="c.name" class="img-fluid rounded-3 mb-3" style="height: 180px; object-fit: cover;">
+          <h4 class="fw-bold text-gt-primary mb-2">{{ c.name }}</h4>
+          <p class="text-muted small flex-grow-1 mb-3">{{ c.description }}</p>
+          <a [routerLink]="['/products']" [queryParams]="{category: c.slug}" class="btn btn-gt-outline w-100 fw-semibold">
+            Explore {{ c.name }} <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #loadingTpl>
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </ng-template>
+  </div>
+</section>

@@ -1,0 +1,141 @@
+<div *ngIf="!isLoading() && product() as p" class="bg-gt-light py-5">
+  <div class="container-xl">
+    
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item"><a routerLink="/products" class="text-decoration-none">Products</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ p.name }}</li>
+      </ol>
+    </nav>
+
+    <!-- Product Main Card -->
+    <div class="card-gt p-4 p-md-5 mb-5">
+      <div class="row g-5">
+        
+        <!-- Left: Image Gallery -->
+        <div class="col-lg-6">
+          <div class="border rounded-4 overflow-hidden bg-white p-3 mb-3 text-center" style="height: 380px;">
+            <img [src]="selectedImage()" [alt]="p.name" class="w-100 h-100 object-fit-contain">
+          </div>
+
+          <!-- Thumbnail Gallery -->
+          <div class="d-flex gap-2 overflow-x-auto pb-2" *ngIf="p.images && p.images.length > 0">
+            <div (click)="selectImage(p.main_image)" class="border rounded p-1 cursor-pointer" style="width: 70px; height: 70px;">
+              <img [src]="p.main_image" class="w-100 h-100 object-fit-cover">
+            </div>
+            <div *ngFor="let img of p.images" (click)="selectImage(img.image_path)" class="border rounded p-1 cursor-pointer" style="width: 70px; height: 70px;">
+              <img [src]="img.image_path" class="w-100 h-100 object-fit-cover">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Info & CTA -->
+        <div class="col-lg-6 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-gt-primary px-3 py-2 fs-7">{{ p.category_name }}</span>
+              <span class="badge badge-gem px-2 py-1 fs-8"><i class="bi bi-shield-check me-1"></i> GeM Specs Ready</span>
+            </div>
+
+            <h1 class="display-6 fw-extrabold text-gt-primary mb-3">{{ p.name }}</h1>
+            <p class="lead text-muted fs-6 mb-4" style="line-height: 1.7;">{{ p.short_description }}</p>
+
+            <!-- Quick Specs List -->
+            <div class="bg-light rounded-3 p-3 mb-4 border">
+              <div class="row g-2 small">
+                <div class="col-6"><strong>Supplier:</strong> Geetam Traders</div>
+                <div class="col-6"><strong>Compliance:</strong> ISO 9001 & BIS</div>
+                <div class="col-6"><strong>Warranty:</strong> Manufacturer Warranty</div>
+                <div class="col-6"><strong>Dispatch:</strong> Pan-India Delivery</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="d-flex flex-wrap gap-3 pt-3 border-top">
+            <button type="button" class="btn btn-gt-accent btn-lg px-4 py-3 fw-bold flex-fill" (click)="quoteModal.openModal(p.name)">
+              <i class="bi bi-file-earmark-text-fill me-2"></i> Request Commercial Quote
+            </button>
+            <a routerLink="/contact" class="btn btn-gt-outline btn-lg px-4 py-3 flex-fill fw-semibold">
+              <i class="bi bi-headset me-2"></i> Contact Sales
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Specs & Details Tabs -->
+      <div class="mt-5 pt-4 border-top">
+        <ul class="nav nav-tabs border-bottom mb-4">
+          <li class="nav-item">
+            <button class="nav-link fw-bold px-4 py-2" [class.active]="activeTab() === 'specs'" (click)="setTab('specs')">
+              Technical Specifications
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link fw-bold px-4 py-2" [class.active]="activeTab() === 'features'" (click)="setTab('features')">
+              Key Features & Benefits
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link fw-bold px-4 py-2" [class.active]="activeTab() === 'desc'" (click)="setTab('desc')">
+              Full Description
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content py-2">
+          
+          <!-- Specs Tab -->
+          <div *ngIf="activeTab() === 'specs'" class="white-space-pre-line text-muted lh-base">
+            <div class="bg-light p-4 rounded-3 border" style="white-space: pre-line;">
+              {{ p.specifications || 'Detailed technical specs available upon tender quote request.' }}
+            </div>
+          </div>
+
+          <!-- Features Tab -->
+          <div *ngIf="activeTab() === 'features'" class="text-muted lh-base">
+            <div class="bg-light p-4 rounded-3 border" style="white-space: pre-line;">
+              {{ p.features || 'Built to heavy duty commercial and government procurement standards.' }}
+            </div>
+          </div>
+
+          <!-- Description Tab -->
+          <div *ngIf="activeTab() === 'desc'" class="text-muted lh-base">
+            <div class="bg-light p-4 rounded-3 border" style="white-space: pre-line;">
+              {{ p.full_description || p.short_description }}
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="mt-5" *ngIf="p.relatedProducts && p.relatedProducts.length > 0">
+      <h3 class="fw-extrabold text-gt-primary mb-4">Related Category Products</h3>
+      <div class="row g-4">
+        <div *ngFor="let r of p.relatedProducts" class="col-md-3">
+          <div class="card-gt h-100 p-3">
+            <img [src]="r.main_image || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80'" [alt]="r.name" class="img-fluid rounded mb-2" style="height: 140px; object-fit: cover;">
+            <h6 class="fw-bold text-gt-primary line-clamp-1 mb-1">{{ r.name }}</h6>
+            <a [routerLink]="['/products', r.slug]" class="btn btn-sm btn-gt-outline w-100 mt-2">View Item</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Loading State -->
+<div *ngIf="isLoading()" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading product...</span>
+  </div>
+</div>
+
+<!-- Shared Quote Modal -->
+<app-quote-modal #quoteModal></app-quote-modal>

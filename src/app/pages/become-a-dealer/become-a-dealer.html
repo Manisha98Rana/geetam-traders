@@ -1,0 +1,104 @@
+<div class="bg-gt-dark text-white py-5 text-center">
+  <div class="container-xl py-2">
+    <span class="badge bg-warning text-dark fw-bold mb-2">Network Expansion</span>
+    <h1 class="display-5 fw-extrabold text-white">Become an Authorized Dealer</h1>
+    <p class="text-white-50">Join Geetam Traders' growing network of regional distributors and institutional suppliers.</p>
+  </div>
+</div>
+
+<section class="py-5 bg-gt-light">
+  <div class="container-xl max-w-lg">
+    <div class="card-gt p-4 p-md-5">
+      
+      <h3 class="fw-bold text-gt-primary mb-2"><i class="bi bi-briefcase-fill text-warning me-2"></i> Dealer Onboarding Form</h3>
+      <p class="text-muted small mb-4">Please fill out your company details. Our commercial partnership manager will evaluate and contact you within 24 hours.</p>
+
+      <form [formGroup]="dealerForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+          
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Applicant Name <span class="text-danger">*</span></label>
+            <input type="text" formControlName="name" class="form-control" placeholder="Full Name"
+                   [class.is-invalid]="dealerForm.get('name')?.touched && dealerForm.get('name')?.invalid">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Company / Firm Name <span class="text-danger">*</span></label>
+            <input type="text" formControlName="company_name" class="form-control" placeholder="e.g. Apex Electricals"
+                   [class.is-invalid]="dealerForm.get('company_name')?.touched && dealerForm.get('company_name')?.invalid">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Phone / Mobile <span class="text-danger">*</span></label>
+            <input type="tel" formControlName="phone" class="form-control" placeholder="+91 98290XXXXX"
+                   [class.is-invalid]="dealerForm.get('phone')?.touched && dealerForm.get('phone')?.invalid">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+            <input type="email" formControlName="email" class="form-control" placeholder="name@company.com"
+                   [class.is-invalid]="dealerForm.get('email')?.touched && dealerForm.get('email')?.invalid">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Business Address <span class="text-danger">*</span></label>
+            <input type="text" formControlName="address" class="form-control" placeholder="Shop / Warehouse Address"
+                   [class.is-invalid]="dealerForm.get('address')?.touched && dealerForm.get('address')?.invalid">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">City <span class="text-danger">*</span></label>
+            <input type="text" formControlName="city" class="form-control" placeholder="City"
+                   [class.is-invalid]="dealerForm.get('city')?.touched && dealerForm.get('city')?.invalid">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">State <span class="text-danger">*</span></label>
+            <input type="text" formControlName="state" class="form-control" placeholder="State"
+                   [class.is-invalid]="dealerForm.get('state')?.touched && dealerForm.get('state')?.invalid">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Pincode <span class="text-danger">*</span></label>
+            <input type="text" formControlName="pincode" class="form-control" placeholder="6-digit Pincode"
+                   [class.is-invalid]="dealerForm.get('pincode')?.touched && dealerForm.get('pincode')?.invalid">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Business Entity Type <span class="text-danger">*</span></label>
+            <select formControlName="business_type" class="form-select">
+              <option value="Proprietorship">Proprietorship Firm</option>
+              <option value="Partnership">Partnership Firm</option>
+              <option value="Pvt Ltd">Pvt Ltd Company</option>
+              <option value="LLP">LLP / Other</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Years in Business <span class="text-danger">*</span></label>
+            <input type="number" formControlName="years_in_business" class="form-control" min="0">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Product Categories Interested In <span class="text-danger">*</span></label>
+            <input type="text" formControlName="products_interested" class="form-control" placeholder="e.g. Electrical Panels, Office Furniture, Lab Equipment...">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Additional Business Details / Message</label>
+            <textarea formControlName="message" class="form-control" rows="3" placeholder="Tell us about your current turnover, territory coverage, or client base..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="mt-4 pt-3 border-top text-center">
+          <button type="submit" class="btn btn-gt-accent btn-lg px-5 fw-bold" [disabled]="isSubmitting()">
+            <span *ngIf="isSubmitting()" class="spinner-border spinner-border-sm me-2"></span>
+            <i *ngIf="!isSubmitting()" class="bi bi-send-fill me-1"></i> Submit Dealership Registration
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
